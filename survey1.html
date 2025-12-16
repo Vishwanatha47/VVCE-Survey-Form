@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>VVCE Engineering College - Interactive Survey</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: gradientMove 8s ease infinite;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 750px;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 35px;
+            color: #fff;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            animation: fadeIn 1.2s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        p {
+            text-align: center;
+            font-size: 14px;
+            opacity: 0.85;
+        }
+
+        label {
+            margin-top: 18px;
+            display: block;
+            font-weight: 500;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 14px;
+            margin-top: 6px;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+            font-size: 14px;
+            background: rgba(255,255,255,0.9);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            transform: scale(1.02);
+            box-shadow: 0 0 0 3px rgba(30,136,229,0.4);
+        }
+
+        textarea { resize: none; }
+
+        .radio-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+
+        .radio-group label {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .radio-group input { display: none; }
+
+        .radio-group input:checked + label {
+            background: #1e88e5;
+            transform: scale(1.1);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            border-radius: 30px;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            background: linear-gradient(135deg, #42a5f5, #1e88e5);
+            color: white;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(30,136,229,0.6);
+        }
+
+        .progress {
+            height: 10px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 10px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0;
+            background: linear-gradient(135deg, #66bb6a, #43a047);
+            transition: width 0.5s ease;
+        }
+
+        .count {
+            text-align: center;
+            margin-top: 10px;
+            font-weight: 500;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #2e7d32;
+            padding: 15px 20px;
+            color: white;
+            border-radius: 10px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s ease;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+<!-- Background Floating Icons -->
+<div class="bg-icons">
+    <img src="https://cdn-icons-png.flaticon.com/512/29/29302.png" class="icon i1">
+    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135768.png" class="icon i2">
+    <img src="https://cdn-icons-png.flaticon.com/512/5968/5968866.png" class="icon i3">
+</div>
+
+<div class="container">
+    <div class="profile">
+        <img id="profilePreview" src="https://via.placeholder.com/120" alt="Profile">
+        <input type="file" id="profileInput" accept="image/*" hidden>
+        <button type="button" class="upload-btn" onclick="document.getElementById('profileInput').click()">Upload Photo</button>
+    </div>
+
+    <h1>VVCE Engineering College</h1>
+    <p>Interactive Class Survey & Networking (60 Students)</p>
+
+    <form id="surveyForm">
+        <label>Student Name</label>
+        <input type="text" required>
+
+        <label>USN</label>
+        <input type="text" required>
+
+        <label>Department</label>
+        <select required>
+            <option value="">Select</option>
+            <option>CSE</option>
+            <option>ISE</option>
+            <option>ECE</option>
+            <option>EEE</option>
+            <option>ME</option>
+            <option>CE</option>
+        </select>
+
+        <label>GitHub Profile Link</label>
+        <input type="url" placeholder="https://github.com/username" required>
+
+        <label>LinkedIn Profile Link</label>
+        <input type="url" placeholder="https://linkedin.com/in/username">
+
+        <label>Teaching Quality</label>
+        <div class="radio-group">
+            <input type="radio" id="ex" name="teach" checked><label for="ex">Excellent</label>
+            <input type="radio" id="gd" name="teach"><label for="gd">Good</label>
+            <input type="radio" id="av" name="teach"><label for="av">Average</label>
+            <input type="radio" id="pr" name="teach"><label for="pr">Poor</label>
+        </div>
+
+        <label>Suggestions</label>
+        <textarea rows="3"></textarea>
+
+        <button type="submit">Submit & Connect</button>
+    </form>
+
+    <div class="progress">
+        <div class="progress-bar" id="bar"></div>
+    </div>
+    <div class="count" id="countText"></div>
+</div>
+
+<div class="toast" id="toast">Profile Submitted & Network Connected 🚀</div>
+
+<script>
+    const MAX = 60;
+    let count = localStorage.getItem('vvceCount') || 0;
+
+    const bar = document.getElementById('bar');
+    const text = document.getElementById('countText');
+    const toast = document.getElementById('toast');
+
+    function updateUI() {
+        text.innerText = `Responses: ${count} / ${MAX}`;
+        bar.style.width = (count / MAX) * 100 + '%';
+    }
+    updateUI();
+
+    document.getElementById('surveyForm').addEventListener('submit', e => {
+        e.preventDefault();
+        if (count >= MAX) return alert('Survey limit reached');
+        count++;
+        localStorage.setItem('vvceCount', count);
+        updateUI();
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2500);
+        e.target.reset();
+    });
+
+    document.getElementById('profileInput').addEventListener('change', function() {
+        const file = this.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = e => document.getElementById('profilePreview').src = e.target.result;
+            reader.readAsDataURL(file);
+        }
+    });
+</script>
+
+<style>
+.bg-icons {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1;
+}
+.icon {
+    position: absolute;
+    width: 80px;
+    opacity: 0.15;
+    animation: float 10s infinite ease-in-out;
+}
+.i1 { top: 10%; left: 15%; }
+.i2 { top: 60%; left: 80%; animation-duration: 14s; }
+.i3 { top: 40%; left: 50%; animation-duration: 18s; }
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-40px); }
+    100% { transform: translateY(0); }
+}
+.profile {
+    text-align: center;
+    margin-bottom: 15px;
+}
+.profile img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #fff;
+}
+.upload-btn {
+    margin-top: 8px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    background: #1e88e5;
+    color: #fff;
+}
+</style>
+
+</body>
+</html>
